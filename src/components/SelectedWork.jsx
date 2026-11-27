@@ -53,7 +53,7 @@ export default function SelectedWork({ onOpenLightbox }) {
       videoSrc: '/assets/projects/project-04/demo-video.mp4',
       coverSrc: '/assets/projects/project-04/cover.png',
       pdfUrl: '/assets/projects/project-04/ecommerce-support-architecture.pdf',
-      githubUrl: null,
+      githubUrl: 'https://github.com/ak7aryankuma/E-commerce-Automation',
       liveUrl: null,
     },
     {
