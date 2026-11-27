@@ -92,6 +92,39 @@ export default function SelectedWork({ onOpenLightbox }) {
     },
     {
       index: '03',
+      tag: 'MULTI-AGENT SYSTEMS // CAMPAIGN AUTOMATION',
+      category: 'Multi-Agent AI',
+      title: 'Marketing Agentic AI',
+      subtitle: 'Autonomous Multi-Agent Marketing Workspace & Campaign Engine',
+      status: 'Functional System',
+      statusColor: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
+      cardSummary: 'Autonomous multi-agent workspace powered by LangGraph and Google Gemini for audience research, cross-platform campaign planning, and automated asset generation.',
+      overview: 'Marketing Agentic AI is an autonomous marketing intelligence workspace and campaign orchestrator. It dispatches specialized ReAct sub-agents (Complaints, Content/Posting, Funnel, Audience Research) coordinated via LangGraph state machines and Google Gemini to research target audiences, draft multi-channel copy, and export complete production campaigns.',
+      businessProblem: 'Marketing and growth teams spend extensive hours manually conducting audience research, drafting platform-tailored copy for multiple channels (LinkedIn, Instagram, X/Twitter, Email, Blog), handling user complaints, and formatting multi-asset campaign packages without unified oversight.',
+      solutionImpact: 'Engineered a private-by-default multi-agent marketing engine featuring a 3D toroidal neural connectome command center. Coordinates specialized ReAct sub-agents to analyze audience segments, generate platform-formatted copy, manage lead funnels, and export campaigns into structured ZIP, Markdown, and CSV archives.',
+      howItWorks: [
+        'Dispatch user intent through an orchestrator routing queries to specialized sub-agents (Complaints, Content, Funnel, Audience).',
+        'Execute SSRF-guarded website analysis and CRM segment processing to establish durable brand and audience personas.',
+        'Synthesize tailored, platform-formatted marketing copy across LinkedIn, Instagram, X/Twitter, Email, and Blogs via Google Gemini.',
+        'Enable live editing, copy-to-clipboard, and multi-format campaign packaging into structured ZIP, Markdown, or CSV archives.',
+        'Monitor real-time system metrics, latency percentiles, and agent state in an interactive 3D command center.'
+      ],
+      architecture: 'Multi-agent ReAct orchestration built on LangGraph, Google Gemini API, FastAPI backend, and React 19 / TypeScript / Three.js 3D command center, with local JSON persistence and strict SSRF and prompt injection defenses.',
+      highlights: [
+        'Multi-agent ReAct routing: specialized Complaints, Content/Posting, Funnel, and Audience Research agents',
+        '3D toroidal neural connectome command center built with React 19, TypeScript, and Three.js',
+        'Cross-platform content generation: LinkedIn, Instagram, X/Twitter, Facebook, Email, and Blog',
+        'Automated multi-format campaign exporter: structured ZIP archives, Markdown, JSON, and CSV',
+        'Enterprise security controls: SSRF protection, path traversal sanitization, and PII isolation'
+      ],
+      techStack: ['Python', 'LangGraph', 'Google Gemini', 'FastAPI', 'React 19', 'TypeScript', 'Three.js', 'Docker', 'ReAct Agents'],
+      videoSrc: '/assets/projects/project-06/demo-video.mp4',
+      coverSrc: '/assets/projects/project-06/cover.jpg',
+      githubUrl: 'https://github.com/ak7aryankuma/Marketing-Agentic-AI',
+      liveUrl: null,
+    },
+    {
+      index: '04',
       tag: 'FINANCIAL INTELLIGENCE // AGENTIC WORKFLOW',
       category: 'Financial Agent',
       title: 'FinSight AI',
@@ -124,7 +157,7 @@ export default function SelectedWork({ onOpenLightbox }) {
       liveUrl: 'https://financialanalystagent-klgoappyzrpeq8z2vsz47ey.streamlit.app/',
     },
     {
-      index: '04',
+      index: '05',
       tag: 'DOCUMENT INTELLIGENCE // AUDIT AUTOMATION',
       category: 'Audit Agent',
       title: 'AI Invoice Audit Agent',
@@ -156,7 +189,7 @@ export default function SelectedWork({ onOpenLightbox }) {
       liveUrl: 'https://aiinvoiceauditagent.streamlit.app/',
     },
     {
-      index: '05',
+      index: '06',
       tag: 'FULL-STACK // MULTI-LLM ASSISTED',
       category: 'Full-Stack AI',
       title: 'FinZen AI',
