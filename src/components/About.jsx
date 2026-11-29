@@ -115,9 +115,6 @@ export default function About({ onOpenLightbox }) {
                   <p className="text-[11px] text-zinc-400">
                     Jagannath Institute of Management Science (JIMS VK2)
                   </p>
-                  <p className="text-[11px] font-mono text-emerald-400/90 pt-1">
-                    US CMA (Certified Management Accountant) — Currently Pursuing
-                  </p>
                 </div>
               </div>
 
