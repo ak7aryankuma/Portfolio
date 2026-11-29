@@ -12,20 +12,15 @@ export default function About({ onOpenLightbox }) {
     <section id="about" className="py-24 md:py-36 border-b border-zinc-900 bg-[#09090b]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6 pb-8 border-b border-zinc-900">
-          <div>
-            <div className="flex items-center gap-2 font-mono text-xs text-emerald-400 mb-3 tracking-widest uppercase">
-              <span>02</span>
-              <span className="text-zinc-600">//</span>
-              <span>PROFILE & BACKGROUND</span>
-            </div>
-            <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white">
-              The Rigor Behind the Intelligence
-            </h2>
+        <div className="mb-16 pb-8 border-b border-zinc-900">
+          <div className="flex items-center gap-2 font-mono text-xs text-emerald-400 mb-3 tracking-widest uppercase">
+            <span>02</span>
+            <span className="text-zinc-600">//</span>
+            <span>PROFILE & BACKGROUND</span>
           </div>
-          <p className="text-sm sm:text-base text-zinc-400 max-w-md font-normal leading-relaxed">
-            Where audit precision, financial accounting standards, and autonomous machine intelligence intersect.
-          </p>
+          <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white">
+            The Rigor Behind the Intelligence
+          </h2>
         </div>
 
         {/* Profile Content Grid */}
