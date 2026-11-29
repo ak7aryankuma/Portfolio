@@ -80,6 +80,50 @@ export default function About({ onOpenLightbox }) {
               </p>
             </div>
 
+            {/* Work Experience */}
+            <div className="p-6 rounded-xl bg-zinc-900/60 border border-zinc-800 space-y-4">
+              <div className="flex items-center justify-between flex-wrap gap-2 pb-3 border-b border-zinc-800/80">
+                <div className="flex items-center gap-2 text-xs font-mono text-zinc-300">
+                  <Briefcase className="w-4 h-4 text-emerald-400" />
+                  <span className="tracking-wide">WORK EXPERIENCE</span>
+                </div>
+                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                  Jul 2025 – Present
+                </span>
+              </div>
+
+              <div>
+                <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                  <h4 className="text-base font-semibold text-white">
+                    AI Engineer <span className="text-emerald-400 font-normal">@ Winit Media</span>
+                  </h4>
+                  <span className="text-xs font-mono text-zinc-400">New Delhi, India</span>
+                </div>
+                <ul className="mt-3 space-y-2 text-xs sm:text-sm text-zinc-300 leading-relaxed font-light">
+                  <li className="flex items-start gap-2.5">
+                    <span className="text-emerald-400 text-xs mt-1 shrink-0">▹</span>
+                    <span>Built multi-agent AI systems for marketing automation and invoice auditing using <span className="text-zinc-100 font-normal">Google Gemini, Google ADK, LangGraph, FastAPI, Vertex AI</span>, and <span className="text-zinc-100 font-normal">Python</span>.</span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <span className="text-emerald-400 text-xs mt-1 shrink-0">▹</span>
+                    <span>Developed a marketing agentic system that converts natural-language requests into LinkedIn, Instagram, Facebook, and X content, emails, subject lines, hashtags, and content calendars.</span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <span className="text-emerald-400 text-xs mt-1 shrink-0">▹</span>
+                    <span>Designed a LangGraph StateGraph that classifies user intent and routes requests to specialized ReAct agents for complaints, content generation, lead funnels, and audience research.</span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <span className="text-emerald-400 text-xs mt-1 shrink-0">▹</span>
+                    <span>Built an AI invoice audit system that extracts and validates invoice data, detecting arithmetic errors, duplicate invoices, PO price mismatches, bank-detail changes, and split invoices.</span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <span className="text-emerald-400 text-xs mt-1 shrink-0">▹</span>
+                    <span>Designed rule-based exception handling to auto-approve clean invoices and flag high-risk cases for review.</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
             {/* Corporate Audit Experience Strip */}
             <div className="p-6 rounded-xl bg-zinc-900/40 border border-zinc-800/60 space-y-3">
               <div className="flex items-center gap-2 text-xs font-mono text-zinc-300">
