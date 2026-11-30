@@ -69,7 +69,7 @@ export default function Skills() {
               Skills & Engineering Stack
             </h2>
             <p className="mt-3 text-sm sm:text-base text-zinc-400 max-w-xl font-normal leading-relaxed">
-              Explore the interconnected 3D architecture linking production AI applications, core agentic reasoning systems, and deterministic infrastructure.
+              Explore the interconnected 3D architecture linking core agentic reasoning systems, LLM orchestration, and deterministic infrastructure.
             </p>
           </div>
 

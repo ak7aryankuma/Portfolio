@@ -32,38 +32,13 @@ import {
  */
 export default function Interactive3DArchitecture() {
   const [activeTier, setActiveTier] = useState('all');
-  const [selectedNode, setSelectedNode] = useState('agentic');
+  const [selectedNode, setSelectedNode] = useState('agents');
 
   const architectureLayers = [
     {
-      id: 'applications',
-      title: 'AI APPLICATIONS',
-      badge: 'TOP TIER // CONSUMER INTERFACE',
-      color: 'emerald',
-      icon: Bot,
-      nodes: [
-        {
-          id: 'marketing',
-          name: 'Marketing Agentic AI',
-          role: 'Autonomous Campaign Orchestrator',
-          description: 'Multi-agent system dispatching specialized ReAct agents for audience research, cross-platform copy, and campaign archiving.',
-          connectedTo: ['agents', 'langchain', 'n8n'],
-          tags: ['LangGraph', 'ReAct Agents', 'FastAPI']
-        },
-        {
-          id: 'finsight',
-          name: 'Financial Analyst Agent',
-          role: 'Deterministic Ledger Analyst',
-          description: 'Zero-hallucination ledger analysis decomposing revenue, COGS, and OPEX variances with natural-language executive Q&A.',
-          connectedTo: ['llm', 'langchain', 'python'],
-          tags: ['Pandas', 'Plotly', 'Google Gemini']
-        }
-      ]
-    },
-    {
       id: 'core_systems',
       title: 'CORE AI SYSTEMS',
-      badge: 'MIDDLE TIER // REASONING & ORCHESTRATION',
+      badge: 'TIER 01 // REASONING & ORCHESTRATION',
       color: 'teal',
       icon: Cpu,
       nodes: [
@@ -72,7 +47,7 @@ export default function Interactive3DArchitecture() {
           name: 'AI Agents & Multi-Agent Systems',
           role: 'Stateful Agent Orchestration',
           description: 'Hierarchical multi-agent networks, specialized worker swarms, state routing, and human-in-the-loop review mechanisms.',
-          connectedTo: ['marketing', 'google_adk', 'python'],
+          connectedTo: ['langchain', 'google_adk', 'python'],
           tags: ['ReAct', 'StateGraph', 'Supervisor Pattern']
         },
         {
@@ -80,7 +55,7 @@ export default function Interactive3DArchitecture() {
           name: 'RAG & Vector Databases',
           role: 'Grounded Enterprise Knowledge',
           description: 'Hybrid dense/sparse retrieval (Qdrant, BM25) with reranking, metadata filtering, and strict hallucination guardrails.',
-          connectedTo: ['finsight', 'python'],
+          connectedTo: ['llm', 'python'],
           tags: ['Qdrant', 'BM25', 'Embeddings']
         },
         {
@@ -88,7 +63,7 @@ export default function Interactive3DArchitecture() {
           name: 'LLM Integration & API Orchestration',
           role: 'Foundation Model Reasoning',
           description: 'Deterministic prompt engineering, structured JSON outputs, streaming token processing, and multi-model failover.',
-          connectedTo: ['finsight', 'marketing', 'google_adk'],
+          connectedTo: ['rag', 'google_adk', 'python'],
           tags: ['Google Gemini', 'Vertex AI', 'Gemma']
         },
         {
@@ -96,7 +71,7 @@ export default function Interactive3DArchitecture() {
           name: 'LangChain & LangGraph',
           role: 'Graph-Based State Machines',
           description: 'Cyclic graph workflows, persistence checkpoints, thread state isolation, and deterministic conditional routing.',
-          connectedTo: ['marketing', 'python'],
+          connectedTo: ['agents', 'python'],
           tags: ['StateGraph', 'Thread Checkpoints', 'Tool Calling']
         }
       ]
@@ -104,7 +79,7 @@ export default function Interactive3DArchitecture() {
     {
       id: 'infrastructure',
       title: 'INFRASTRUCTURE & AUTOMATION',
-      badge: 'FOUNDATION // EXECUTION & DELIVERY',
+      badge: 'TIER 02 // EXECUTION & DELIVERY',
       color: 'cyan',
       icon: Server,
       nodes: [
@@ -129,7 +104,7 @@ export default function Interactive3DArchitecture() {
           name: 'n8n & Workflow Automation',
           role: 'Enterprise Integration',
           description: 'Complex multi-step workflow pipelines integrating webhooks, CRM databases, Excel review queues, and event triggers.',
-          connectedTo: ['marketing', 'python'],
+          connectedTo: ['python', 'cloud'],
           tags: ['n8n Nodes', 'Webhooks', 'Defensive Logic']
         },
         {
@@ -168,17 +143,7 @@ export default function Interactive3DArchitecture() {
                 : 'text-zinc-400 hover:text-white'
             }`}
           >
-            All Layers
-          </button>
-          <button
-            onClick={() => setActiveTier('applications')}
-            className={`px-3 py-1.5 rounded-lg transition-all ${
-              activeTier === 'applications'
-                ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
-                : 'text-zinc-400 hover:text-white'
-            }`}
-          >
-            Applications
+            All Systems
           </button>
           <button
             onClick={() => setActiveTier('core_systems')}
@@ -188,7 +153,7 @@ export default function Interactive3DArchitecture() {
                 : 'text-zinc-400 hover:text-white'
             }`}
           >
-            Core Systems
+            Core AI Systems
           </button>
           <button
             onClick={() => setActiveTier('infrastructure')}
@@ -198,7 +163,7 @@ export default function Interactive3DArchitecture() {
                 : 'text-zinc-400 hover:text-white'
             }`}
           >
-            Infrastructure
+            Infrastructure & Automation
           </button>
         </div>
       </div>
