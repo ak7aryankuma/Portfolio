@@ -47,7 +47,7 @@ export default function About({ onOpenLightbox }) {
             {/* Quick Resume CTA Card */}
             <div className="p-5 rounded-xl bg-zinc-900/60 border border-zinc-800/80 flex items-center justify-between gap-4">
               <div>
-                <h4 className="text-xs font-semibold text-white">Verified Curriculum Vitae</h4>
+                <h3 className="text-xs font-semibold text-white">Verified Curriculum Vitae</h3>
                 <p className="text-[11px] text-zinc-400 font-mono mt-0.5">Updated PDF with complete career history</p>
               </div>
               <a

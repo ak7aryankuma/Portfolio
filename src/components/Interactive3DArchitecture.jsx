@@ -181,10 +181,10 @@ export default function Interactive3DArchitecture() {
                       <LayerIcon className="w-4 h-4" />
                     </div>
                     <div>
-                      <h4 className="text-sm font-bold text-white tracking-wide">
+                      <h3 className="text-sm font-bold text-white tracking-wide">
                         {layer.title}
-                      </h4>
-                      <p className="text-[10px] font-mono text-zinc-500">
+                      </h3>
+                      <p className="text-[10px] font-mono text-zinc-400">
                         {layer.badge}
                       </p>
                     </div>
@@ -221,9 +221,9 @@ export default function Interactive3DArchitecture() {
                               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
                             )}
                           </div>
-                          <h5 className="text-xs sm:text-sm font-semibold text-white leading-snug">
+                          <h4 className="text-xs sm:text-sm font-semibold text-white leading-snug">
                             {node.name}
-                          </h5>
+                          </h4>
                         </div>
 
                         {/* Node mini tags */}

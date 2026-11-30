@@ -37,19 +37,19 @@ export default function Hero() {
             {/* Key Metric Pills */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 py-3 border-y border-zinc-900/90 font-mono text-xs">
               <div>
-                <span className="block text-zinc-500 text-[11px]">ARCHITECTURE</span>
+                <span className="block text-zinc-400 text-[11px]">ARCHITECTURE</span>
                 <span className="text-zinc-200 font-semibold text-sm">Google ADK & Python</span>
               </div>
               <div>
-                <span className="block text-zinc-500 text-[11px]">DATA STUDIED</span>
+                <span className="block text-zinc-400 text-[11px]">DATA STUDIED</span>
                 <span className="text-emerald-400 font-semibold text-sm">$10.67M+ Revenue</span>
               </div>
               <div>
-                <span className="block text-zinc-500 text-[11px]">CREDENTIALS</span>
+                <span className="block text-zinc-400 text-[11px]">CREDENTIALS</span>
                 <span className="text-zinc-200 font-semibold text-sm">Google, Cisco, IIM</span>
               </div>
               <div>
-                <span className="block text-zinc-500 text-[11px]">VERIFIABILITY</span>
+                <span className="block text-zinc-400 text-[11px]">VERIFIABILITY</span>
                 <span className="text-zinc-200 font-semibold text-sm">Audit Traceable</span>
               </div>
             </div>
@@ -83,7 +83,7 @@ export default function Hero() {
             </div>
 
             {/* Verified Social Links */}
-            <div className="flex items-center gap-6 pt-4 text-zinc-500 text-xs font-mono">
+            <div className="flex items-center gap-6 pt-4 text-zinc-400 text-xs font-mono">
               <a 
                 href="https://github.com/ak7aryankuma" 
                 target="_blank" 
