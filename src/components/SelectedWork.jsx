@@ -7,10 +7,15 @@ import {
   Layers, 
   Sparkles, 
   BarChart3, 
-  FileText 
+  FileText,
+  Bot,
+  PhoneCall,
+  TrendingUp,
+  Boxes
 } from 'lucide-react';
 import { GithubIcon } from './Icons';
 import ProjectDetailModal from './ProjectDetailModal';
+import Project3DCard from './Project3DCard';
 
 export default function SelectedWork({ onOpenLightbox }) {
   const trackRef = useRef(null);
@@ -350,141 +355,156 @@ export default function SelectedWork({ onOpenLightbox }) {
             tabIndex={0}
             role="region"
             aria-label="Horizontally scrollable projects gallery"
-            className="flex gap-6 overflow-x-auto snap-x snap-mandatory py-2 no-scrollbar focus:outline-none focus-visible:ring-1 focus-visible:ring-emerald-500 rounded-2xl"
+            className="flex gap-6 overflow-x-auto snap-x snap-mandatory py-4 no-scrollbar focus:outline-none focus-visible:ring-1 focus-visible:ring-emerald-500 rounded-2xl"
             style={{ scrollSnapType: 'x mandatory' }}
           >
-            {projects.map((project) => (
-              <div
-                key={project.index}
-                onClick={() => handleOpenProject(project)}
-                className="group relative flex flex-col justify-between w-[84vw] sm:w-[380px] lg:w-[calc(33.333%-1rem)] min-w-[300px] sm:min-w-[360px] lg:max-w-[420px] shrink-0 snap-start snap-always rounded-2xl bg-[#111114] border border-zinc-800/90 hover:border-zinc-700 hover:shadow-2xl hover:shadow-emerald-950/20 transition-all duration-300 cursor-pointer overflow-hidden flex-1"
-              >
-                {/* Top Media Preview Container */}
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-zinc-950 border-b border-zinc-800/80">
-                  <img
-                    src={project.coverSrc}
-                    alt={project.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    loading="lazy"
-                  />
+            {projects.map((project, idx) => {
+              const isFeatured = idx < 3; // Elevate top 3 projects
+              return (
+                <div
+                  key={project.index}
+                  className="w-[84vw] sm:w-[380px] lg:w-[calc(33.333%-1rem)] min-w-[300px] sm:min-w-[360px] lg:max-w-[420px] shrink-0 snap-start snap-always flex-1"
+                >
+                  <Project3DCard
+                    isFeatured={isFeatured}
+                    onClick={() => handleOpenProject(project)}
+                    className="h-full bg-[#111114]"
+                  >
+                    {/* Top Media Preview Container */}
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-zinc-950 border-b border-zinc-800/80">
+                      <img
+                        src={project.coverSrc}
+                        alt={project.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out will-change-transform"
+                        loading="lazy"
+                      />
 
-                  {/* Gradient vignette */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/30" />
+                      {/* Gradient vignette */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#111114] via-transparent to-black/40" />
 
-                  {/* Floating Badges */}
-                  <div className="absolute top-3 inset-x-3 flex items-center justify-between gap-2 z-10">
-                    <span className="font-mono text-[10px] px-2 py-0.5 rounded-md bg-zinc-950/85 text-zinc-200 border border-zinc-800 backdrop-blur-md">
-                      {project.index} // {project.category}
-                    </span>
-                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-mono border backdrop-blur-md ${project.statusColor}`}>
-                      {project.status}
-                    </span>
-                  </div>
-
-                  {/* Video/Preview Icon Indicator on Media */}
-                  <div className="absolute bottom-3 right-3 z-10">
-                    {project.videoSrc ? (
-                      <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-zinc-950/90 text-[10px] font-mono text-zinc-300 border border-zinc-800 backdrop-blur-md group-hover:text-emerald-400 group-hover:border-emerald-500/40 transition-colors">
-                        <Play className="w-3 h-3 fill-current text-emerald-400" />
-                        <span>VIDEO DEMO</span>
-                      </span>
-                    ) : project.dashboards ? (
-                      <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-zinc-950/90 text-[10px] font-mono text-zinc-300 border border-zinc-800 backdrop-blur-md group-hover:text-emerald-400 group-hover:border-emerald-500/40 transition-colors">
-                        <BarChart3 className="w-3 h-3 text-emerald-400" />
-                        <span>DASHBOARDS</span>
-                      </span>
-                    ) : null}
-                  </div>
-                </div>
-
-                {/* Card Content */}
-                <div className="p-5 sm:p-6 flex flex-col justify-between flex-1 space-y-4">
-                  <div className="space-y-2">
-                    <div className="font-mono text-[10px] text-zinc-500 uppercase tracking-wider line-clamp-1">
-                      {project.tag}
-                    </div>
-
-                    <h3 className="text-lg sm:text-xl font-bold text-white group-hover:text-emerald-400 transition-colors line-clamp-1">
-                      {project.title}
-                    </h3>
-
-                    <p className="text-xs font-mono text-emerald-400/80 line-clamp-1">
-                      {project.subtitle}
-                    </p>
-
-                    <p className="text-xs text-zinc-400 leading-relaxed line-clamp-2 pt-1 font-light">
-                      {project.cardSummary}
-                    </p>
-                  </div>
-
-                  {/* Card Bottom Meta & CTA */}
-                  <div className="space-y-4 pt-2">
-                    {/* Tech Pills (Show top 3) */}
-                    <div className="flex flex-wrap gap-1.5">
-                      {project.techStack.slice(0, 3).map((tech) => (
-                        <span
-                          key={tech}
-                          className="px-2 py-0.5 rounded text-[10px] font-mono text-zinc-400 bg-zinc-900 border border-zinc-800"
-                        >
-                          {tech}
+                      {/* Floating Badges with 3D Depth */}
+                      <div className="absolute top-3 inset-x-3 flex items-center justify-between gap-2 z-10">
+                        <span className="font-mono text-[10px] px-2 py-0.5 rounded-md bg-zinc-950/85 text-zinc-200 border border-zinc-800 backdrop-blur-md shadow-sm">
+                          {project.index} // {project.category}
                         </span>
-                      ))}
-                      {project.techStack.length > 3 && (
-                        <span className="px-1.5 py-0.5 rounded text-[10px] font-mono text-zinc-500 bg-zinc-900 border border-zinc-800">
-                          +{project.techStack.length - 3}
-                        </span>
-                      )}
-                    </div>
-
-                    {/* Action Bar */}
-                    <div className="pt-3 border-t border-zinc-800/80 flex items-center justify-between text-xs font-mono">
-                      <span className="text-emerald-400 group-hover:text-emerald-300 font-semibold flex items-center gap-1 transition-colors">
-                        <span>EXPLORE PROJECT</span>
-                        <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                      </span>
-
-                      {/* Direct External Links Quick Buttons */}
-                      <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
-                        {project.liveUrl && (
-                          <a
-                            href={project.liveUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="p-1.5 rounded-md text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors"
-                            title="Launch Live Application"
-                          >
-                            <ArrowUpRight className="w-3.5 h-3.5 text-emerald-400" />
-                          </a>
-                        )}
-                        {project.githubUrl && (
-                          <a
-                            href={project.githubUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="p-1.5 rounded-md text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors"
-                            title="View GitHub Repository"
-                          >
-                            <GithubIcon className="w-3.5 h-3.5" />
-                          </a>
-                        )}
-                        {project.pdfUrl && (
-                          <a
-                            href={project.pdfUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            download="ecommerce-support-architecture.pdf"
-                            className="p-1.5 rounded-md text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors"
-                            title="Download Architecture Spec PDF"
-                          >
-                            <FileText className="w-3.5 h-3.5 text-emerald-400" />
-                          </a>
+                        {isFeatured ? (
+                          <span className="flex items-center gap-1 font-mono text-[9px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 backdrop-blur-md">
+                            <Sparkles className="w-2.5 h-2.5 text-emerald-400" />
+                            <span>FEATURED</span>
+                          </span>
+                        ) : (
+                          <span className={`px-2 py-0.5 rounded-full text-[10px] font-mono border backdrop-blur-md ${project.statusColor}`}>
+                            {project.status}
+                          </span>
                         )}
                       </div>
+
+                      {/* Video/Preview Icon Indicator on Media */}
+                      <div className="absolute bottom-3 right-3 z-10">
+                        {project.videoSrc ? (
+                          <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-zinc-950/90 text-[10px] font-mono text-zinc-300 border border-zinc-800 backdrop-blur-md group-hover:text-emerald-400 group-hover:border-emerald-500/40 transition-colors shadow-sm">
+                            <Play className="w-3 h-3 fill-current text-emerald-400" />
+                            <span>VIDEO DEMO</span>
+                          </span>
+                        ) : project.dashboards ? (
+                          <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-zinc-950/90 text-[10px] font-mono text-zinc-300 border border-zinc-800 backdrop-blur-md group-hover:text-emerald-400 group-hover:border-emerald-500/40 transition-colors shadow-sm">
+                            <BarChart3 className="w-3 h-3 text-emerald-400" />
+                            <span>DASHBOARDS</span>
+                          </span>
+                        ) : null}
+                      </div>
                     </div>
-                  </div>
+
+                    {/* Card Content */}
+                    <div className="p-5 sm:p-6 flex flex-col justify-between flex-1 space-y-4">
+                      <div className="space-y-2">
+                        <div className="font-mono text-[10px] text-zinc-500 uppercase tracking-wider line-clamp-1">
+                          {project.tag}
+                        </div>
+
+                        <h3 className="text-lg sm:text-xl font-bold text-white group-hover:text-emerald-400 transition-colors line-clamp-1">
+                          {project.title}
+                        </h3>
+
+                        <p className="text-xs font-mono text-emerald-400/80 line-clamp-1">
+                          {project.subtitle}
+                        </p>
+
+                        <p className="text-xs text-zinc-400 leading-relaxed line-clamp-2 pt-1 font-light">
+                          {project.cardSummary}
+                        </p>
+                      </div>
+
+                      {/* Card Bottom Meta & CTA */}
+                      <div className="space-y-4 pt-2">
+                        {/* Tech Pills (Show top 3) */}
+                        <div className="flex flex-wrap gap-1.5">
+                          {project.techStack.slice(0, 3).map((tech) => (
+                            <span
+                              key={tech}
+                              className="px-2 py-0.5 rounded text-[10px] font-mono text-zinc-400 bg-zinc-900 border border-zinc-800"
+                            >
+                              {tech}
+                            </span>
+                          ))}
+                          {project.techStack.length > 3 && (
+                            <span className="px-1.5 py-0.5 rounded text-[10px] font-mono text-zinc-500 bg-zinc-900 border border-zinc-800">
+                              +{project.techStack.length - 3}
+                            </span>
+                          )}
+                        </div>
+
+                        {/* Action Bar */}
+                        <div className="pt-3 border-t border-zinc-800/80 flex items-center justify-between text-xs font-mono">
+                          <span className="text-emerald-400 group-hover:text-emerald-300 font-semibold flex items-center gap-1 transition-colors">
+                            <span>EXPLORE PROJECT</span>
+                            <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                          </span>
+
+                          {/* Direct External Links Quick Buttons */}
+                          <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
+                            {project.liveUrl && (
+                              <a
+                                href={project.liveUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="p-1.5 rounded-md text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors"
+                                title="Launch Live Application"
+                              >
+                                <ArrowUpRight className="w-3.5 h-3.5 text-emerald-400" />
+                              </a>
+                            )}
+                            {project.githubUrl && (
+                              <a
+                                href={project.githubUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="p-1.5 rounded-md text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors"
+                                title="View GitHub Repository"
+                              >
+                                <GithubIcon className="w-3.5 h-3.5" />
+                              </a>
+                            )}
+                            {project.pdfUrl && (
+                              <a
+                                href={project.pdfUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                                download="ecommerce-support-architecture.pdf"
+                                className="p-1.5 rounded-md text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors"
+                                title="Download Architecture Spec PDF"
+                              >
+                                <FileText className="w-3.5 h-3.5 text-emerald-400" />
+                              </a>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </Project3DCard>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
 
