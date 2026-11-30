@@ -43,12 +43,12 @@ export default function Interactive3DArchitecture() {
       icon: Bot,
       nodes: [
         {
-          id: 'estatevoice',
-          name: 'EstateVoice AI',
-          role: 'Conversational Voice Agent',
-          description: 'Autonomous voice streaming agent with sub-second STT/TTS latency, RAG property search, and live appointment booking.',
-          connectedTo: ['agents', 'rag', 'python'],
-          tags: ['Faster-Whisper', 'Piper TTS', 'Web Audio API']
+          id: 'marketing',
+          name: 'Marketing Agentic AI',
+          role: 'Autonomous Campaign Orchestrator',
+          description: 'Multi-agent system dispatching specialized ReAct agents for audience research, cross-platform copy, and campaign archiving.',
+          connectedTo: ['agents', 'langchain', 'n8n'],
+          tags: ['LangGraph', 'ReAct Agents', 'FastAPI']
         },
         {
           id: 'finsight',
@@ -57,14 +57,6 @@ export default function Interactive3DArchitecture() {
           description: 'Zero-hallucination ledger analysis decomposing revenue, COGS, and OPEX variances with natural-language executive Q&A.',
           connectedTo: ['llm', 'langchain', 'python'],
           tags: ['Pandas', 'Plotly', 'Google Gemini']
-        },
-        {
-          id: 'marketing',
-          name: 'Marketing Agentic AI',
-          role: 'Autonomous Campaign Orchestrator',
-          description: 'Multi-agent system dispatching specialized ReAct agents for audience research, cross-platform copy, and campaign archiving.',
-          connectedTo: ['agents', 'langchain', 'n8n'],
-          tags: ['LangGraph', 'ReAct Agents', 'FastAPI']
         }
       ]
     },
@@ -80,7 +72,7 @@ export default function Interactive3DArchitecture() {
           name: 'AI Agents & Multi-Agent Systems',
           role: 'Stateful Agent Orchestration',
           description: 'Hierarchical multi-agent networks, specialized worker swarms, state routing, and human-in-the-loop review mechanisms.',
-          connectedTo: ['estatevoice', 'marketing', 'google_adk', 'python'],
+          connectedTo: ['marketing', 'google_adk', 'python'],
           tags: ['ReAct', 'StateGraph', 'Supervisor Pattern']
         },
         {
@@ -88,7 +80,7 @@ export default function Interactive3DArchitecture() {
           name: 'RAG & Vector Databases',
           role: 'Grounded Enterprise Knowledge',
           description: 'Hybrid dense/sparse retrieval (Qdrant, BM25) with reranking, metadata filtering, and strict hallucination guardrails.',
-          connectedTo: ['estatevoice', 'finsight', 'python'],
+          connectedTo: ['finsight', 'python'],
           tags: ['Qdrant', 'BM25', 'Embeddings']
         },
         {
@@ -104,7 +96,7 @@ export default function Interactive3DArchitecture() {
           name: 'LangChain & LangGraph',
           role: 'Graph-Based State Machines',
           description: 'Cyclic graph workflows, persistence checkpoints, thread state isolation, and deterministic conditional routing.',
-          connectedTo: ['marketing', 'estatevoice', 'python'],
+          connectedTo: ['marketing', 'python'],
           tags: ['StateGraph', 'Thread Checkpoints', 'Tool Calling']
         }
       ]
@@ -121,7 +113,7 @@ export default function Interactive3DArchitecture() {
           name: 'Python & FastAPI',
           role: 'High-Throughput Backend',
           description: 'Asynchronous REST APIs, Pydantic type validation, background task workers, and deterministic mathematical calculation services.',
-          connectedTo: ['agents', 'rag', 'estatevoice', 'cloud'],
+          connectedTo: ['agents', 'rag', 'cloud'],
           tags: ['FastAPI', 'AsyncIO', 'Pydantic']
         },
         {
