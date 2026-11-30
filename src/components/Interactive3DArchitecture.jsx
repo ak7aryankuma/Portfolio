@@ -299,15 +299,6 @@ export default function Interactive3DArchitecture() {
         {/* Right Column: Live Node Inspector Panel (4 cols) */}
         <div className="lg:col-span-4 sticky top-24 space-y-6">
           <div className="p-6 rounded-2xl bg-zinc-950/95 border border-emerald-500/30 shadow-2xl space-y-6 backdrop-blur-md">
-            {/* Inspector Header */}
-            <div className="flex items-center justify-between pb-3 border-b border-zinc-900">
-              <div className="flex items-center gap-2 font-mono text-[11px] text-emerald-400">
-                <Terminal className="w-3.5 h-3.5" />
-                <span>NODE_INSPECTOR // ACTIVE</span>
-              </div>
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            </div>
-
             {/* Selected Node Details */}
             <div className="space-y-3">
               <span className="font-mono text-[10px] text-zinc-500 uppercase tracking-widest block">
