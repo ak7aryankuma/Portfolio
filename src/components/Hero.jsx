@@ -1,5 +1,5 @@
 import React, { lazy, Suspense } from 'react';
-import { ArrowDown, Mail, FileText, Sparkles } from 'lucide-react';
+import { ArrowDown, Mail, FileText } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './Icons';
 
 // Lazy load the 3D Canvas component for optimal initial paint performance

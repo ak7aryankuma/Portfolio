@@ -1,6 +1,5 @@
 import React, { useState, lazy, Suspense } from 'react';
-import { Mail, Phone, MapPin, Copy, Check, ArrowUpRight, FileDown, Sparkles } from 'lucide-react';
-import { GithubIcon, LinkedinIcon } from './Icons';
+import { Mail, MapPin, Copy, Check, ArrowUpRight, FileDown } from 'lucide-react';
 
 // Lazy load the 3D connection node canvas
 const ContactConnectionCanvas = lazy(() => import('./ContactConnectionCanvas'));

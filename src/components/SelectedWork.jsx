@@ -1,21 +1,17 @@
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useRef, useState, useEffect, lazy, Suspense } from 'react';
 import { 
   ChevronLeft, 
   ChevronRight, 
   ArrowUpRight, 
   Play, 
-  Layers, 
   Sparkles, 
   BarChart3, 
-  FileText,
-  Bot,
-  PhoneCall,
-  TrendingUp,
-  Boxes
+  FileText
 } from 'lucide-react';
 import { GithubIcon } from './Icons';
-import ProjectDetailModal from './ProjectDetailModal';
 import Project3DCard from './Project3DCard';
+
+const ProjectDetailModal = lazy(() => import('./ProjectDetailModal'));
 
 export default function SelectedWork({ onOpenLightbox }) {
   const trackRef = useRef(null);
@@ -529,12 +525,16 @@ export default function SelectedWork({ onOpenLightbox }) {
       </div>
 
       {/* Interactive Project Detail Modal */}
-      <ProjectDetailModal
-        project={selectedProject}
-        isOpen={isModalOpen}
-        onClose={handleCloseModal}
-        onOpenLightbox={onOpenLightbox}
-      />
+      {isModalOpen && (
+        <Suspense fallback={null}>
+          <ProjectDetailModal
+            project={selectedProject}
+            isOpen={isModalOpen}
+            onClose={handleCloseModal}
+            onOpenLightbox={onOpenLightbox}
+          />
+        </Suspense>
+      )}
     </section>
   );
 }

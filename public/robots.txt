@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://portfolio-two-theta-xbf6upud94.vercel.app/sitemap.xml

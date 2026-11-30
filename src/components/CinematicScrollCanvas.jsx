@@ -47,7 +47,8 @@ export default function CinematicScrollCanvas() {
     container.appendChild(renderer.domElement);
 
     // --- 1. Ambient 3D Particle Constellation (Depth Layers) ---
-    const particleCount = 280;
+    const isMobile = window.innerWidth < 768;
+    const particleCount = isMobile ? 140 : 280;
     const particleGeo = new THREE.BufferGeometry();
     const positions = new Float32Array(particleCount * 3);
     const opacities = new Float32Array(particleCount);
@@ -107,13 +108,11 @@ export default function CinematicScrollCanvas() {
     window.addEventListener('resize', onResize);
 
     // --- Render Loop ---
-    let animationFrameId;
+    let animationFrameId = null;
+    let isPageVisible = !document.hidden;
     const clock = new THREE.Clock();
 
-    const animate = () => {
-      animationFrameId = requestAnimationFrame(animate);
-
-      const delta = clock.getDelta();
+    const renderFrame = () => {
       const elapsedTime = clock.getElapsedTime();
 
       // Smooth scroll lerp
@@ -138,10 +137,40 @@ export default function CinematicScrollCanvas() {
       renderer.render(scene, camera);
     };
 
-    animate();
+    const animate = () => {
+      if (!isPageVisible) {
+        animationFrameId = null;
+        return;
+      }
+      animationFrameId = requestAnimationFrame(animate);
+      renderFrame();
+    };
+
+    const startOrStopLoop = () => {
+      if (isPageVisible) {
+        if (prefersReducedMotion) {
+          renderFrame();
+        } else if (!animationFrameId) {
+          clock.getDelta();
+          animate();
+        }
+      } else if (animationFrameId) {
+        cancelAnimationFrame(animationFrameId);
+        animationFrameId = null;
+      }
+    };
+
+    const handleVisibilityChange = () => {
+      isPageVisible = !document.hidden;
+      startOrStopLoop();
+    };
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
+    startOrStopLoop();
 
     return () => {
-      cancelAnimationFrame(animationFrameId);
+      if (animationFrameId) cancelAnimationFrame(animationFrameId);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
 

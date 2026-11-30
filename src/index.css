@@ -53,3 +53,17 @@
 .editorial-glow {
   box-shadow: 0 0 60px -20px rgba(16, 185, 129, 0.1);
 }
+
+/* Respect user reduced-motion preference globally */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

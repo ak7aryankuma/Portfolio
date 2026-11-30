@@ -211,7 +211,8 @@ export default function AICoreCanvas() {
     orbitalGroup.add(ring2);
 
     // --- 5. Ambient Depth Particle Field ---
-    const particleCount = 120;
+    const isMobile = window.innerWidth < 768;
+    const particleCount = isMobile ? 60 : 120;
     const particlePositions = new Float32Array(particleCount * 3);
     for (let i = 0; i < particleCount; i++) {
       const pRadius = 2.4 + Math.random() * 2.8;
@@ -279,14 +280,14 @@ export default function AICoreCanvas() {
     handleResize();
     window.addEventListener('resize', handleResize);
 
-    // --- 9. Animation Loop ---
-    let animationFrameId;
+    // --- 9. Animation Loop with Off-Screen & Visibility Pausing ---
+    let animationFrameId = null;
+    let isInView = true;
+    let isPageVisible = !document.hidden;
     const clock = new THREE.Clock();
 
-    const animate = () => {
-      animationFrameId = requestAnimationFrame(animate);
-
-      const delta = clock.getDelta();
+    const renderFrame = () => {
+      const delta = Math.min(clock.getDelta(), 0.05); // Cap delta after resume
       const elapsedTime = clock.getElapsedTime();
 
       // Mouse Parallax interpolation with smooth dampening
@@ -340,11 +341,51 @@ export default function AICoreCanvas() {
       renderer.render(scene, camera);
     };
 
-    animate();
+    const animate = () => {
+      if (!isInView || !isPageVisible) {
+        animationFrameId = null;
+        return;
+      }
+      animationFrameId = requestAnimationFrame(animate);
+      renderFrame();
+    };
+
+    const startOrStopLoop = () => {
+      if (isInView && isPageVisible) {
+        if (prefersReducedMotion) {
+          renderFrame(); // Single static frame
+        } else if (!animationFrameId) {
+          clock.getDelta(); // Reset delta jump
+          animate();
+        }
+      } else if (animationFrameId) {
+        cancelAnimationFrame(animationFrameId);
+        animationFrameId = null;
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isInView = entry.isIntersecting;
+        startOrStopLoop();
+      },
+      { threshold: 0.01 }
+    );
+    observer.observe(container);
+
+    const handleVisibilityChange = () => {
+      isPageVisible = !document.hidden;
+      startOrStopLoop();
+    };
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
+    startOrStopLoop();
 
     // --- Cleanup ---
     return () => {
-      cancelAnimationFrame(animationFrameId);
+      if (animationFrameId) cancelAnimationFrame(animationFrameId);
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('resize', handleResize);
 

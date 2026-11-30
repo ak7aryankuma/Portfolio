@@ -1,18 +1,11 @@
-import React, { useState, useId } from 'react';
+import React, { useState } from 'react';
 import { 
   Bot, 
   Cpu, 
   Server, 
   ArrowRight, 
-  Layers, 
-  Sparkles, 
-  Workflow, 
-  Database, 
   CheckCircle2, 
-  Terminal,
   Activity,
-  PhoneCall,
-  TrendingUp,
   Share2
 } from 'lucide-react';
 

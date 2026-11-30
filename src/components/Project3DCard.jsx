@@ -28,13 +28,15 @@ export default function Project3DCard({
   });
   const [isHovered, setIsHovered] = useState(false);
   const isTouchRef = useRef(false);
+  const prefersReducedMotionRef = useRef(false);
 
   useEffect(() => {
     isTouchRef.current = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+    prefersReducedMotionRef.current = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   }, []);
 
   const handleMouseMove = (e) => {
-    if (isTouchRef.current) return;
+    if (isTouchRef.current || prefersReducedMotionRef.current) return;
     const card = cardRef.current;
     if (!card) return;
 
@@ -85,15 +87,25 @@ export default function Project3DCard({
     });
   };
 
+  const handleKeyDown = (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      if (onClick) onClick(e);
+    }
+  };
+
   return (
     <div
       ref={cardRef}
+      role="button"
+      tabIndex={0}
       onClick={onClick}
+      onKeyDown={handleKeyDown}
       onMouseMove={handleMouseMove}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       style={style}
-      className={`group relative rounded-2xl overflow-hidden cursor-pointer select-none transition-shadow duration-500 will-change-transform ${
+      className={`group relative rounded-2xl overflow-hidden cursor-pointer select-none transition-shadow duration-500 will-change-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${
         isHovered
           ? isFeatured
             ? 'shadow-[0_24px_50px_-12px_rgba(16,185,129,0.22)] border-emerald-500/50'

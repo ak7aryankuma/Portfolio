@@ -136,13 +136,14 @@ export default function ContactConnectionCanvas() {
     };
     window.addEventListener('resize', handleResize);
 
-    // --- 7. Animation Loop ---
-    let animId;
+    // --- 7. Animation Loop with Off-Screen & Visibility Pausing ---
+    let animId = null;
+    let isInView = true;
+    let isPageVisible = !document.hidden;
     const clock = new THREE.Clock();
 
-    const animate = () => {
-      animId = requestAnimationFrame(animate);
-      const delta = clock.getDelta();
+    const renderFrame = () => {
+      const delta = Math.min(clock.getDelta(), 0.05);
       const elapsedTime = clock.getElapsedTime();
 
       // Smooth mouse lerping
@@ -179,10 +180,51 @@ export default function ContactConnectionCanvas() {
 
       renderer.render(scene, camera);
     };
-    animate();
+
+    const animate = () => {
+      if (!isInView || !isPageVisible) {
+        animId = null;
+        return;
+      }
+      animId = requestAnimationFrame(animate);
+      renderFrame();
+    };
+
+    const startOrStopLoop = () => {
+      if (isInView && isPageVisible) {
+        if (prefersReducedMotion) {
+          renderFrame();
+        } else if (!animId) {
+          clock.getDelta();
+          animate();
+        }
+      } else if (animId) {
+        cancelAnimationFrame(animId);
+        animId = null;
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isInView = entry.isIntersecting;
+        startOrStopLoop();
+      },
+      { threshold: 0.01 }
+    );
+    observer.observe(container);
+
+    const handleVisibilityChange = () => {
+      isPageVisible = !document.hidden;
+      startOrStopLoop();
+    };
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
+    startOrStopLoop();
 
     return () => {
-      cancelAnimationFrame(animId);
+      if (animId) cancelAnimationFrame(animId);
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('resize', handleResize);
 
